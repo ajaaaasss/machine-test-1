@@ -63,3 +63,9 @@ def singlefood(request,id):
      obj=Foodserializer(x,many=False)
      json=obj.data 
      return Response(json)
+
+@api_view(['DELETE'])
+def deletecat(request,id):
+     x=Food.objects.get(id=id)
+     x.delete()
+     return Response("deleted")
