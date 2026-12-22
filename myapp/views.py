@@ -50,3 +50,10 @@ def addfood(request):
           obj.save()
           return Response("saved")
      return Response(obj.error)
+
+@api_view(['GET'])
+def allfood(request):
+     x=Food.objects.all()
+     obj=Foodserializer(x,many=True)
+     json=obj.data
+     return Response(json)
