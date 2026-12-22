@@ -57,3 +57,9 @@ def allfood(request):
      obj=Foodserializer(x,many=True)
      json=obj.data
      return Response(json)
+@api_view(['GET'])
+def singlefood(request,id):
+     x=Food.objects.get(id=id)
+     obj=Foodserializer(x,many=False)
+     json=obj.data 
+     return Response(json)
