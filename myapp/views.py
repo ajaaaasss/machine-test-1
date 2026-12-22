@@ -11,5 +11,8 @@ def addcatogery(request):
           obj.save()
           return Response("saved")
      return Response(obj.error)
-          
 
+def allcategory(request):
+     x=Category.objects.all()
+     obj=Categoryserial(x,many=True)
+     return Response(obj.data)
