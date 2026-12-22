@@ -2,7 +2,7 @@ from django.shortcuts import render
 from .models import Category,Food
 from .serializer import Categoryserial,Foodserializer
 from rest_framework.response import Response
-from rest_framework.decoratores import api_view 
+from rest_framework.decorators import api_view 
 
 # Create your views here.
 @api_view(['POST'])
@@ -32,3 +32,21 @@ def deletecat(request,id):
      x=Category.objects.get(id=id)
      x.delete()
      return Response("deleted")
+
+@api_view(['PUT'])
+def updatecategory(request,id):
+     x=Category.objects.get(id=id)
+     obj=Categoryserial(data=request,instance=x,partial=False)
+     if obj.is_valid():
+          obj.save()
+          return Response("updated")
+     return Response(obj.error)
+
+
+@api_view(['POST'])
+def addfood(request):
+     obj=Foodserializer(data=request.data)
+     if obj.is_valid():
+          obj.save()
+          return Response("saved")
+     return Response(obj.error)
