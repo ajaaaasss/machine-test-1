@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.decoratores import api_view 
 
 # Create your views here.
+@api_view(['POST'])
 def addcatogery(request):
      obj=Categoryserial(data=request.data)
      if obj.is_valid():
@@ -12,7 +13,16 @@ def addcatogery(request):
           return Response("saved")
      return Response(obj.error)
 
+@api_view(['GET'])
 def allcategory(request):
      x=Category.objects.all()
      obj=Categoryserial(x,many=True)
-     return Response(obj.data)
+     json=obj.data
+     return Response(json)
+
+@api_view(['GET'])
+def singlecategory(request,id):
+     x=Category.objects.get(id=id)
+     obj=Categoryserial(x,many=False)
+     json=obj.data 
+     return Response(json)
