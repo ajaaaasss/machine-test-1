@@ -65,7 +65,16 @@ def singlefood(request,id):
      return Response(json)
 
 @api_view(['DELETE'])
-def deletecat(request,id):
+def deletefood(request,id):
      x=Food.objects.get(id=id)
      x.delete()
      return Response("deleted")
+
+@api_view(['PUT'])
+def updatefood(request,id):
+     x=Food.objects.get(id=id)
+     obj=Foodserializer(data=request,instance=x,partial=False)
+     if obj.is_valid():
+          obj.save()
+          return Response("updated")
+     return Response(obj.error)
